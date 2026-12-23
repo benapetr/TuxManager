@@ -79,6 +79,24 @@ if [ ! -x "$QT_TOOLS_BIN/lrelease" ]; then
     exit 1
 fi
 
+# linuxdeploy-plugin-qt bundles only the xcb platform plugin by default, which forces the
+# application to run through Xwayland on Wayland sessions. Plugin names depend on the Qt
+# version (libqwayland-egl.so + libqwayland-generic.so, or just libqwayland.so since 6.10),
+# so use whatever this Qt installation provides.
+QT_PLATFORMS_DIR="$("$QMAKE_CMD" -query QT_INSTALL_PLUGINS)/platforms"
+WAYLAND_PLUGINS=""
+for plugin in "$QT_PLATFORMS_DIR"/libqwayland*.so; do
+    if [ -f "$plugin" ]; then
+        WAYLAND_PLUGINS="${WAYLAND_PLUGINS:+$WAYLAND_PLUGINS;}$(basename "$plugin")"
+    fi
+done
+if [ -z "$WAYLAND_PLUGINS" ]; then
+    echo "Error: Qt Wayland platform plugin not found in $QT_PLATFORMS_DIR."
+    echo "Install the matching Qt Wayland package (qt6-wayland on Debian/Ubuntu)."
+    exit 1
+fi
+export EXTRA_PLATFORM_PLUGINS="${EXTRA_PLATFORM_PLUGINS:+$EXTRA_PLATFORM_PLUGINS;}$WAYLAND_PLUGINS"
+
 if ! command -v linuxdeploy >/dev/null 2>&1; then
     echo "Error: linuxdeploy not found in PATH."
     echo "Install linuxdeploy and re-run."

@@ -3,6 +3,7 @@
   * Perf -> Disk: show average response time
   * Perf -> Disk: fixed formatted size and system disk detection on LVM, LUKS and dm-raid volumes
   * Perf -> Memory: slots and speed are now shown without root (requires systemd 245 or newer)
+  * AppImages now bundle the Qt Wayland plugin and run natively on Wayland instead of through Xwayland (#93)
 
 # 1.1.0
   * Added application icons to the process table and tree, with an option to hide them

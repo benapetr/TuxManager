@@ -79,7 +79,7 @@ Required tools/packages:
 Download released appimages from all 3, put them into some directory and create symlinks with bare names, then add this folder to PATH variable
 
 ```bash
-sudo apt-get install build-essential pkg-config qt6-base-dev qt6-l10n-tools
+sudo apt-get install build-essential pkg-config qt6-base-dev qt6-l10n-tools qt6-wayland
 linuxdeploy --version
 linuxdeploy-plugin-qt --help
 linuxdeploy-plugin-appimage --help
@@ -88,6 +88,7 @@ linuxdeploy-plugin-appimage --help
 Notes:
 - `linuxdeploy`, `linuxdeploy-plugin-qt`, and `linuxdeploy-plugin-appimage` must be available in `PATH`.
 - The script reuses the desktop metadata from `packaging/data/` and the app icon from `src/tux_manager_icon.svg`.
+- The Qt Wayland platform plugin is bundled next to xcb, so that the AppImage runs natively on Wayland sessions. The build stops if the plugin is not installed.
 - The resulting AppImage is written to `packaging/output/`.
 
 ### Arch Linux / AUR
