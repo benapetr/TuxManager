@@ -42,12 +42,12 @@ class Configuration : public QObject
         /// Write all public members back to the backing store.
         void Save();
 
-        // ── Window layout ────────────────────────────────────────────────────────
+        // ======== Window layout ========
         QByteArray WindowGeometry;   ///< Saved via QMainWindow::saveGeometry()
         QByteArray WindowState;      ///< Saved via QMainWindow::saveState()
         int        ActiveTab { 0 };  ///< Index of the last active tab
 
-        // ── General ──────────────────────────────────────────────────────────────
+        // ======== General ========
         int RefreshRateMs { 1000 };  ///< How often live data is refreshed (ms)
         bool RefreshPaused { false }; ///< True when periodic refresh is paused.
         bool UseCustomColorScheme { false };
@@ -62,7 +62,7 @@ class Configuration : public QObject
         //! Intervals (in s) for how long should we retain the data (1 min, 2 min etc.)
         QVector<int> DataWindowAvailableIntervals;
 
-        // ── Processes tab ─────────────────────────────────────────────────────────
+        // ======== Processes tab ========
         bool ShowKernelTasks     { true };  ///< Show kernel threads in the process list
         bool ShowOtherUsersProcs { true };  ///< Show processes of other users
         bool ShowProcessIcons    { true };  ///< Show application icons in the process name column
@@ -75,10 +75,10 @@ class Configuration : public QObject
         QStringList TaskHistory;            ///< Most recently executed task commands.
         QString LastTaskDirectory;          ///< Last directory used in Run new task browse dialog.
 
-        // ── Services tab ──────────────────────────────────────────────────────────
+        // ======== Services tab ========
         QByteArray ServicesHeaderState;     ///< Saved via QHeaderView::saveState()
 
-        // ── Performance tab (GPU) ─────────────────────────────────────────────
+        // ======== Performance tab (GPU) ========
         /// Selected engine indices for the 4 GPU engine selectors.
         QVector<int> GpuEngineSelectorIndices { 0, 1, 2, 3 };
         /// CPU graph mode: 0 = overall, 1 = logical processors.

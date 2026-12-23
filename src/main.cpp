@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
     a.setApplicationVersion(TUX_MANAGER_VERSION_STRING);
     a.setWindowIcon(QIcon(":/tux_manager_256.ico"));
 
-    // ── Command-line parsing (remaining options) ──────────────────────────────
+    // ======== Command-line parsing (remaining options) ========
     QCommandLineParser parser;
     parser.setApplicationDescription("Linux system monitor inspired by Windows Task Manager.");
     parser.addHelpOption();
