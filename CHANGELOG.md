@@ -1,3 +1,9 @@
+# Next
+  * Perf -> CPU: process and thread counts are now shown right after launch instead of 0
+  * Perf -> Disk: show average response time
+  * Perf -> Disk: fixed formatted size and system disk detection on LVM, LUKS and dm-raid volumes
+  * Perf -> Memory: slots and speed are now shown without root (requires systemd 245 or newer)
+
 # 1.1.0
   * Added application icons to the process table and tree, with an option to hide them
   * Process names now appear before PIDs by default, with the tree hierarchy beside names and icons
