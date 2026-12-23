@@ -97,6 +97,7 @@ if command -v rpm >/dev/null 2>&1; then
         else
             require_pkg qt6-base-common-devel
             require_pkg qt6-core-devel
+            require_pkg qt6-dbus-devel
             require_pkg qt6-gui-devel
             require_pkg qt6-widgets-devel
         fi
@@ -210,8 +211,10 @@ Source0:        %{name}-%{version}.tar.gz
 
 %if 0%{?suse_version}
 %if 0%{?qt_major} == 5
+BuildRequires:  pkgconfig(Qt5DBus)
 BuildRequires:  pkgconfig(Qt5Widgets)
 %else
+BuildRequires:  pkgconfig(Qt6DBus)
 BuildRequires:  pkgconfig(Qt6Widgets)
 %endif
 %else

@@ -21,6 +21,7 @@
 #include "i18n.h"
 #include "logger.h"
 #include "globals.h"
+#include "systemtheme.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -101,7 +102,12 @@ int main(int argc, char *argv[])
     }
     Logger::instance()->Verbosity = verbosity;
 
-    // ── Bootstrap ─────────────────────────────────────────────────────────────
+    // ======== Bootstrap ========
+
+    // This is a workaround to get the dark mode to work on GTK systems without
+    // need to include the heavy gtk3 lib
+    SystemTheme::Apply();
+
     CFG->Load();
     CFG->ForceGpuDrm = parser.isSet(forceDrmOption);
 

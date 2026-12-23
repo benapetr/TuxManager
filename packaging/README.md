@@ -45,7 +45,7 @@ Required build tools/packages:
 
 ```bash
 sudo zypper install rpm-build git gzip pkgconf-pkg-config \
-  qt6-base-common-devel qt6-core-devel qt6-gui-devel qt6-widgets-devel
+  qt6-base-common-devel qt6-core-devel qt6-dbus-devel qt6-gui-devel qt6-widgets-devel
 ```
 
 Notes:

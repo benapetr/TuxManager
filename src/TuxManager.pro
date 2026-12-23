@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui dbus
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -36,6 +36,7 @@ SOURCES += \
     processeswidget.cpp \
     performancewidget.cpp \
     runtaskdialog.cpp \
+    systemtheme.cpp \
     userswidget.cpp \
     serviceswidget.cpp \
     os/proc.cpp \
@@ -93,6 +94,7 @@ HEADERS += \
     processeswidget.h \
     performancewidget.h \
     runtaskdialog.h \
+    systemtheme.h \
     userswidget.h \
     serviceswidget.h \
     os/proc.h \
