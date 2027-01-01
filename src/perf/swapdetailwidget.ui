@@ -89,9 +89,6 @@
    </item>
    <item>
     <widget class="Perf::SwapGraphArea" name="usageGraphArea">
-     <property name="minimumHeight">
-      <number>220</number>
-     </property>
      <property name="sizePolicy">
       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
        <horstretch>0</horstretch>
@@ -167,9 +164,6 @@
    </item>
    <item>
     <widget class="Perf::GraphWidget" name="activityGraphWidget">
-     <property name="minimumHeight">
-      <number>110</number>
-     </property>
     </widget>
    </item>
    <item>
