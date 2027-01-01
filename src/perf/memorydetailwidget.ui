@@ -10,7 +10,7 @@
     <height>500</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout" stretch="0,1,0,0,0,0">
+  <layout class="QVBoxLayout" name="verticalLayout" stretch="0,3,0,0,1,0">
    <property name="spacing">
     <number>6</number>
    </property>
@@ -245,18 +245,6 @@
    </item>
    <item>
     <widget class="Perf::MemoryBar" name="compositionBar" native="true">
-     <property name="minimumSize">
-      <size>
-       <width>0</width>
-       <height>40</height>
-      </size>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>16777215</width>
-       <height>40</height>
-      </size>
-     </property>
     </widget>
    </item>
    <item>

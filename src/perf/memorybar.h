@@ -46,7 +46,7 @@ namespace Perf
             /// Update all segment values. @p cached includes @p dirty (dirty is its subset).
             void SetSegments(qint64 used, qint64 compressed, qint64 dirty, qint64 cached, qint64 free, qint64 total);
 
-            QSize sizeHint()        const override { return QSize(400, 22); }
+            QSize sizeHint()        const override { return QSize(400, 40); }
             QSize minimumSizeHint() const override { return QSize(80,  12); }
 
         protected:

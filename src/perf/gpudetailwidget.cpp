@@ -77,7 +77,6 @@ GpuDetailWidget::GpuDetailWidget(QWidget *parent) : QWidget(parent), ui(new Ui::
 
         auto *graph = new GraphWidget(this);
         configureGraph(graph);
-        graph->setMinimumHeight(120);
         UIHelper::EnableGraphContextMenu(graph);
 
         this->m_engineSelectors.append(selector);

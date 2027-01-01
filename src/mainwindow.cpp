@@ -19,6 +19,9 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "configuration.h"
+#include "ui/uihelper.h"
+
+#include <QScrollArea>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -30,6 +33,14 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
     this->ui->setupUi(this);
 
+    // Scroll when the window is smaller than its content, so that the content's
+    // minimum size never makes the window outgrow the screen
+    auto *scroll_area = new QScrollArea(this);
+    scroll_area->setFrameShape(QFrame::NoFrame);
+    scroll_area->setWidgetResizable(true);
+    scroll_area->setWidget(this->takeCentralWidget());
+    this->setCentralWidget(scroll_area);
+
     if (CFG->IsSuperuser)
     {
         // Make user aware of this
@@ -40,6 +51,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     this->ui->performanceLayout->addWidget(this->m_performanceWidget);
     this->ui->usersLayout->addWidget(this->m_usersWidget);
     this->ui->servicesLayout->addWidget(this->m_servicesWidget);
+    UIHelper::SizeToCurrentPage(this->ui->tabWidget);
 
     // Restore previous window layout
     if (!CFG->WindowGeometry.isEmpty())

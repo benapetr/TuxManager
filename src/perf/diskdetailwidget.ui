@@ -62,7 +62,6 @@
 
    <item>
     <widget class="Perf::GraphWidget" name="activeGraphWidget">
-     <property name="minimumHeight"><number>220</number></property>
      <property name="sizePolicy">
       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
        <horstretch>0</horstretch>
@@ -122,7 +121,6 @@
 
    <item>
     <widget class="Perf::GraphWidget" name="transferGraphWidget">
-     <property name="minimumHeight"><number>110</number></property>
     </widget>
    </item>
 

@@ -30,8 +30,7 @@ using namespace Perf;
 
 MemoryBar::MemoryBar(QWidget *parent) : QWidget(parent)
 {
-    this->setMinimumHeight(40);
-    this->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    this->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Maximum);
     this->setMouseTracking(true);
 }
 

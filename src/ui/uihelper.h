@@ -23,6 +23,7 @@
 #include <QString>
 #include <QVariant>
 #include <QHash>
+#include <QSizePolicy>
 
 class QTableView;
 class QModelIndex;
@@ -69,6 +70,22 @@ namespace UIHelper
     void EnableCopyLabelContextMenu(QLabel *label);
     //! Adds a Copy graph action to an existing menu that copies the widget snapshot to the clipboard.
     QAction *AddCopyWidgetAction(QMenu *menu, QWidget *widget, const QString &text = QString());
+
+    //! Makes a QTabWidget or QStackedWidget only as large as its current page needs, instead of its largest page.
+    template <class Pages>
+    void SizeToCurrentPage(Pages *pages)
+    {
+        auto update = [pages]()
+        {
+            for (int i = 0; i < pages->count(); ++i)
+            {
+                const QSizePolicy::Policy policy = i == pages->currentIndex() ? QSizePolicy::Preferred : QSizePolicy::Ignored;
+                pages->widget(i)->setSizePolicy(policy, policy);
+            }
+        };
+        QObject::connect(pages, &Pages::currentChanged, pages, update);
+        update();
+    }
 }
 
 #endif // UI_UIHELPER_H

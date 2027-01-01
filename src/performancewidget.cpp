@@ -138,6 +138,7 @@ PerformanceWidget::PerformanceWidget(QWidget *parent) : QWidget(parent), ui(new 
 
     this->setupLayout();
     this->setupSidePanel();
+    UIHelper::SizeToCurrentPage(this->m_stack);
     this->applySidePanelOrder();
 
     // Wire detail widgets to the data provider
